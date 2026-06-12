@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Tariq Aslam — SEO Executive</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--gold:#F5C518;--green:#00E5A0;--bg:#0A0E1A;--bg2:#0F1525;--bg3:#141B2D;--border:#1E2A40;--text:#E8EAF0;--muted:#7A8AA0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.1rem 3rem;display:flex;align-items:center;justify-content:space-between;background:rgba(10,14,26,0.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+  .nav-logo{display:flex;align-items:center;gap:10px}
+  .nav-logo-icon{width:36px;height:36px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--gold)}
+  .nav-logo-text{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:2px;color:var(--gold);line-height:1}
+  .nav-logo-sub{font-size:9px;letter-spacing:3px;color:var(--muted);text-transform:uppercase}
+  .nav-links{display:flex;gap:2.5rem}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:13px;letter-spacing:1px;text-transform:uppercase;transition:color .2s}
+  .nav-links a:hover{color:var(--text)}
+  .hire-btn{background:var(--gold);color:#0A0E1A;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:10px 22px;border:none;cursor:pointer;transition:opacity .2s}
+  .hire-btn:hover{opacity:.85}
+  a.hire-btn{text-decoration:none}
+
+  /* HERO */
+  .hero{min-height:100vh;display:flex;align-items:center;padding:7rem 3rem 3rem;position:relative;overflow:hidden}
+  .hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;opacity:.35}
+  .hero-glow{position:absolute;top:20%;right:10%;width:500px;height:500px;background:radial-gradient(circle,rgba(245,197,24,.06) 0%,transparent 70%);pointer-events:none}
+  .hero-glow2{position:absolute;bottom:10%;left:5%;width:300px;height:300px;background:radial-gradient(circle,rgba(0,229,160,.05) 0%,transparent 70%);pointer-events:none}
+  .hero-content{position:relative;z-index:1;max-width:700px}
+  .available-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--green);border-radius:30px;padding:6px 16px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--green);margin-bottom:2rem}
+  .available-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+  .hero-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,10vw,8rem);line-height:.95;letter-spacing:2px;margin-bottom:1rem}
+  .hero-name span{color:var(--gold);display:block}
+  .hero-subtitle{font-size:13px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);margin-bottom:1.5rem}
+  .hero-desc{font-size:15px;color:var(--muted);line-height:1.8;border-left:3px solid var(--gold);padding-left:1.2rem;margin-bottom:2.5rem;max-width:520px}
+  .hero-desc strong{color:var(--text)}
+  .hero-btns{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2.5rem}
+  .btn-primary{background:var(--gold);color:#0A0E1A;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:14px 28px;text-decoration:none;transition:opacity .2s}
+  .btn-primary:hover{opacity:.85}
+  .btn-outline{border:1px solid var(--border);color:var(--text);font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:14px 28px;text-decoration:none;transition:border-color .2s,color .2s}
+  .btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+  .hero-badge{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:30px;padding:8px 18px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+  .hero-badge-bars{display:flex;align-items:flex-end;gap:2px;height:14px}
+  .hero-badge-bars span{background:var(--gold);width:3px;border-radius:1px}
+  .hero-stats{position:absolute;right:3rem;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:1rem;z-index:1}
+  .hero-stat-card{background:rgba(15,21,37,.9);border:1px solid var(--border);border-radius:8px;padding:.8rem 1.2rem;min-width:140px}
+  .hero-stat-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .hero-stat-val{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--gold);letter-spacing:1px}
+  .hero-stat-val.green{color:var(--green)}
+
+  /* SECTION COMMON */
+  section{padding:5rem 3rem}
+  .section-eyebrow{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem}
+  .section-eyebrow span{color:var(--muted);margin-right:8px}
+  .section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,5vw,4rem);line-height:1;margin-bottom:3rem}
+  .section-title em{color:var(--gold);font-style:normal}
+
+  /* STATS ROW */
+  .stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:4rem}
+  .stat-block{background:var(--bg2);padding:2rem;text-align:center}
+  .stat-block .num{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--gold);letter-spacing:1px}
+  .stat-block .lbl{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:4px}
+
+  /* SKILLS */
+  #skills{background:var(--bg2)}
+  .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+  .skill-card{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:1.8rem;transition:border-color .2s,transform .2s}
+  .skill-card:hover{border-color:var(--gold);transform:translateY(-3px)}
+  .skill-icon{width:52px;height:52px;border-radius:8px;background:rgba(245,197,24,.1);display:flex;align-items:center;justify-content:center;margin-bottom:1.2rem;font-size:22px}
+  .skill-card h3{font-size:15px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:.6rem}
+  .skill-card p{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:1rem}
+  .skill-tags{display:flex;flex-wrap:wrap;gap:6px}
+  .skill-tag{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;border:1px solid var(--border);padding:4px 10px;color:var(--muted);border-radius:2px}
+  .skill-tag.gold{border-color:rgba(245,197,24,.4);color:var(--gold)}
+  .skill-tag.green{border-color:rgba(0,229,160,.4);color:var(--green)}
+
+  /* EXPERIENCE */
+  .exp-timeline{display:flex;flex-direction:column;gap:2rem}
+  .exp-card{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:2rem;position:relative;overflow:hidden;transition:border-color .2s}
+  .exp-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold)}
+  .exp-card:hover{border-color:rgba(245,197,24,.3)}
+  .exp-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.5rem;flex-wrap:wrap;gap:.5rem}
+  .exp-role{font-size:17px;font-weight:700;letter-spacing:.5px}
+  .exp-date{background:rgba(245,197,24,.12);color:var(--gold);font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:5px 14px;border-radius:30px}
+  .exp-company{font-size:12px;color:var(--green);letter-spacing:2px;text-transform:uppercase;margin-bottom:1rem;display:flex;align-items:center;gap:6px}
+  .exp-points{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+  .exp-points li{font-size:13px;color:var(--muted);padding-left:16px;position:relative;line-height:1.7}
+  .exp-points li::before{content:'▸';position:absolute;left:0;color:var(--gold);font-size:10px;top:3px}
+
+  /* CASE STUDIES */
+  #work{background:var(--bg2)}
+  .cases-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+  .case-card{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:1.8rem;transition:border-color .2s,transform .2s}
+  .case-card:hover{border-color:var(--green);transform:translateY(-3px)}
+  .case-category{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:.8rem}
+  .case-title{font-size:16px;font-weight:700;margin-bottom:.8rem;letter-spacing:.3px}
+  .case-desc{font-size:12.5px;color:var(--muted);line-height:1.7;margin-bottom:1.2rem}
+  .case-metrics{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.2rem}
+  .case-metric{background:rgba(0,229,160,.1);border:1px solid rgba(0,229,160,.25);border-radius:4px;padding:6px 12px;text-align:center}
+  .case-metric .val{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--green);line-height:1}
+  .case-metric .lbl{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:2px}
+  .case-bar-row{margin-top:auto}
+  .bar-label{display:flex;justify-content:space-between;font-size:10px;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+  .bar-label span:first-child{color:var(--muted)}
+  .bar-track{height:4px;background:var(--border);border-radius:2px;overflow:hidden;margin-bottom:6px}
+  .bar-fill{height:100%;border-radius:2px;transition:width 1s ease}
+  .bar-fill.red{background:#E24B4A;width:25%}
+  .bar-fill.green{background:var(--green);width:85%}
+
+  /* TOOLS */
+  .tools-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+  .tool-card{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:1.2rem;text-align:center;transition:border-color .2s}
+  .tool-card:hover{border-color:var(--gold)}
+  .tool-icon{font-size:24px;margin-bottom:.5rem}
+  .tool-name{font-size:12px;font-weight:600;letter-spacing:.5px;color:var(--text)}
+  .tool-type{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-top:2px}
+
+  /* EDUCATION */
+  #education{background:var(--bg2)}
+  .edu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
+  .edu-card{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:1.8rem;position:relative;overflow:hidden}
+  .edu-card::after{content:'';position:absolute;right:-20px;bottom:-20px;width:80px;height:80px;border-radius:50%;background:rgba(245,197,24,.05)}
+  .edu-degree{font-size:17px;font-weight:700;margin-bottom:.3rem}
+  .edu-inst{font-size:13px;color:var(--green);letter-spacing:1px;margin-bottom:.3rem}
+  .edu-year{font-size:11px;color:var(--muted);letter-spacing:2px;text-transform:uppercase}
+
+  /* CONTACT */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+  .contact-info{display:flex;flex-direction:column;gap:1.2rem}
+  .contact-item{display:flex;align-items:center;gap:1rem;background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:1rem 1.4rem;transition:border-color .2s}
+  .contact-item:hover{border-color:var(--gold)}
+  .contact-item-icon{width:38px;height:38px;border-radius:6px;background:rgba(245,197,24,.1);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+  .contact-item-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+  .contact-item-val{font-size:13px;font-weight:500}
+  .contact-form{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:2rem}
+  .form-title{font-size:16px;font-weight:700;margin-bottom:1.5rem}
+  .form-group{margin-bottom:1.2rem}
+  .form-group label{display:block;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem}
+  .form-group input,.form-group textarea{width:100%;background:var(--bg3);border:1px solid var(--border);color:var(--text);font-family:'Inter',sans-serif;font-size:13px;padding:.75rem 1rem;border-radius:4px;outline:none;transition:border-color .2s;resize:none}
+  .form-group input:focus,.form-group textarea:focus{border-color:var(--gold)}
+  .form-submit{width:100%;background:var(--gold);color:#0A0E1A;font-family:'Inter',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:14px;border:none;cursor:pointer;border-radius:4px;transition:opacity .2s}
+  .form-submit:hover{opacity:.85}
+
+  /* FOOTER */
+  footer{background:var(--bg2);border-top:1px solid var(--border);padding:2rem 3rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+  .footer-name{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:2px;color:var(--gold)}
+  .footer-copy{font-size:11px;color:var(--muted);letter-spacing:1px}
+  .footer-lang{display:flex;gap:1rem}
+  .lang-chip{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
+  .lang-dot{width:7px;height:7px;border-radius:50%}
+  .lang-dot.gold{background:var(--gold)}
+  .lang-dot.green{background:var(--green)}
+
+  @media(max-width:900px){
+    nav{padding:1rem 1.5rem}
+    .nav-links{display:none}
+    .hero{padding:6rem 1.5rem 3rem;flex-direction:column}
+    .hero-stats{position:static;transform:none;flex-direction:row;flex-wrap:wrap;margin-top:2rem}
+    section{padding:3.5rem 1.5rem}
+    .stats-row{grid-template-columns:repeat(2,1fr)}
+    .skills-grid,.cases-grid{grid-template-columns:1fr}
+    .tools-grid{grid-template-columns:repeat(2,1fr)}
+    .edu-grid,.contact-grid{grid-template-columns:1fr}
+    footer{flex-direction:column;text-align:center}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-icon">MTA</div>
+    <div>
+      <div class="nav-logo-text">M.TARIQ</div>
+      <div class="nav-logo-sub">SEO Executive</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#skills">Skills</a>
+    <a href="#work">Work</a>
+    <a href="#career">Career</a>
+    <a href="#tools">Tools</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="mailto:tariqaslam093@gmail.com" class="hire-btn">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-content">
+    <div class="available-badge">
+      <div class="available-dot"></div>
+      Available for Opportunities
+    </div>
+    <h1 class="hero-name">
+      MUHAMMAD<span>TARIQ</span>
+    </h1>
+    <p class="hero-subtitle">SEO Executive (On-Page &amp; Off-Page) &middot; 2+ Years</p>
+    <p class="hero-desc">
+      Driving <strong>organic growth</strong> for businesses across the Netherlands &amp; Pakistan.<br>
+      Expert in <strong>On-Page, Off-Page, Keyword Research</strong>, Google Business Profiles &amp; high-authority link building — rankings that last.
+    </p>
+    <div class="hero-btns">
+      <a href="#work" class="btn-primary">View Case Studies</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+    <div class="hero-badge">
+      <div class="hero-badge-bars">
+        <span style="height:5px"></span>
+        <span style="height:9px"></span>
+        <span style="height:13px"></span>
+        <span style="height:9px"></span>
+        <span style="height:7px"></span>
+      </div>
+      #1 Rankings Achieved for Multiple Websites
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat-card">
+      <div class="hero-stat-label">Experience</div>
+      <div class="hero-stat-val">2+ YRS</div>
+    </div>
+    <div class="hero-stat-card">
+      <div class="hero-stat-label">Sites Managed</div>
+      <div class="hero-stat-val green">10+</div>
+    </div>
+    <div class="hero-stat-card">
+      <div class="hero-stat-label">Niche Focus</div>
+      <div class="hero-stat-val" style="font-size:1.2rem;color:#fff">PHARMA<br>NL/PK</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="stats-row">
+    <div class="stat-block"><div class="num">2+</div><div class="lbl">Years Experience</div></div>
+    <div class="stat-block"><div class="num">10+</div><div class="lbl">Websites Managed</div></div>
+    <div class="stat-block"><div class="num">#1</div><div class="lbl">SERP Rankings</div></div>
+    <div class="stat-block"><div class="num">2</div><div class="lbl">Companies Served</div></div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-eyebrow"><span>//</span> Expertise</div>
+  <div class="section-title">CORE <em>SKILLS</em></div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">📄</div>
+      <h3>On-Page SEO</h3>
+      <p>Title tags, meta descriptions, header hierarchy, content optimization, internal linking, schema markup for maximum search visibility.</p>
+      <div class="skill-tags">
+        <span class="skill-tag gold">Keyword Research</span>
+        <span class="skill-tag gold">Schema</span>
+        <span class="skill-tag gold">Content Opt.</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🔗</div>
+      <h3>Off-Page SEO</h3>
+      <p>High DA backlink building, guest posting, competitor link analysis, outreach campaigns across European &amp; Pakistani markets.</p>
+      <div class="skill-tags">
+        <span class="skill-tag green">Link Building</span>
+        <span class="skill-tag green">DA Borrowing</span>
+        <span class="skill-tag green">Outreach</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🔍</div>
+      <h3>Keyword Research</h3>
+      <p>Deep niche keyword analysis to dominate SERPs. Specialized in Dutch Pharmaceutical "Medicine Store" niche targeting.</p>
+      <div class="skill-tags">
+        <span class="skill-tag gold">Competitor KW</span>
+        <span class="skill-tag gold">Long-tail</span>
+        <span class="skill-tag gold">NL Market</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🗺️</div>
+      <h3>Google Business Profile</h3>
+      <p>GBP creation, optimization and management. Map pack ranking and local citation building for local search dominance.</p>
+      <div class="skill-tags">
+        <span class="skill-tag green">GBP Optimization</span>
+        <span class="skill-tag green">Map Pack</span>
+        <span class="skill-tag green">Citations</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📊</div>
+      <h3>SEM &amp; Analytics</h3>
+      <p>Google Search Console and Google Analytics mastery. Error-free indexing, performance monitoring and data-driven decisions.</p>
+      <div class="skill-tags">
+        <span class="skill-tag gold">GSC Expert</span>
+        <span class="skill-tag gold">GA4</span>
+        <span class="skill-tag gold">SEM</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🌐</div>
+      <h3>WordPress &amp; Content</h3>
+      <p>WordPress website development, SEO-friendly content writing, blog management and landing page optimization.</p>
+      <div class="skill-tags">
+        <span class="skill-tag green">WordPress</span>
+        <span class="skill-tag green">Blog Writing</span>
+        <span class="skill-tag green">Meta Content</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section id="work">
+  <div class="section-eyebrow"><span>//</span> Portfolio</div>
+  <div class="section-title">CASE <em>STUDIES</em></div>
+  <div class="cases-grid">
+    <div class="case-card">
+      <div class="case-category">Netherlands · Pharmaceutical</div>
+      <div class="case-title">Dutch Pharma Network — Market Domination</div>
+      <div class="case-desc">Managed SEO for Snelmeds, Pillenshop, Apotheekzonderrecept &amp; Hope Pharmacy. Full On-Page + Off-Page strategy targeting the Netherlands "Medicine Store" niche.</div>
+      <div class="case-metrics">
+        <div class="case-metric"><div class="val">#1</div><div class="lbl">SERP</div></div>
+        <div class="case-metric"><div class="val">4x</div><div class="lbl">Sites</div></div>
+        <div class="case-metric" style="background:rgba(245,197,24,.08);border-color:rgba(245,197,24,.25)"><div class="val" style="color:var(--gold)">NL</div><div class="lbl">Market</div></div>
+      </div>
+      <div class="case-bar-row">
+        <div class="bar-label"><span>Before</span><span style="color:#E24B4A">Pg 3-5</span></div>
+        <div class="bar-track"><div class="bar-fill red"></div></div>
+        <div class="bar-label"><span>After</span><span style="color:var(--green)">Pg 1 #1</span></div>
+        <div class="bar-track"><div class="bar-fill green"></div></div>
+      </div>
+    </div>
+    <div class="case-card">
+      <div class="case-category">Pakistan · Health Blogs</div>
+      <div class="case-title">Niche Health Blogs — Organic Traffic Growth</div>
+      <div class="case-desc">Off-Page strategy execution for Wellnessforlifeblog and Dentaladvicetoday. Schema implementation and Meta Tag optimization for improved CTR and rankings.</div>
+      <div class="case-metrics">
+        <div class="case-metric"><div class="val">+60%</div><div class="lbl">Traffic</div></div>
+        <div class="case-metric"><div class="val">2x</div><div class="lbl">Blogs</div></div>
+        <div class="case-metric" style="background:rgba(245,197,24,.08);border-color:rgba(245,197,24,.25)"><div class="val" style="color:var(--gold)">GSC</div><div class="lbl">Clean</div></div>
+      </div>
+      <div class="case-bar-row">
+        <div class="bar-label"><span>Before</span><span style="color:#E24B4A">Low DA</span></div>
+        <div class="bar-track"><div class="bar-fill red"></div></div>
+        <div class="bar-label"><span>After</span><span style="color:var(--green)">High DA</span></div>
+        <div class="bar-track"><div class="bar-fill green"></div></div>
+      </div>
+    </div>
+    <div class="case-card">
+      <div class="case-category">Pakistan · SEO Agency</div>
+      <div class="case-title">SEO Guru — Multi-Client Team Lead</div>
+      <div class="case-desc">Led SEO team at SEO Guru (seoisb.com). Managed link-building campaigns for 10+ clients, technical audits, outreach and organic traffic growth across competitive niches.</div>
+      <div class="case-metrics">
+        <div class="case-metric"><div class="val">10+</div><div class="lbl">Clients</div></div>
+        <div class="case-metric"><div class="val">Top 3</div><div class="lbl">Rankings</div></div>
+        <div class="case-metric" style="background:rgba(245,197,24,.08);border-color:rgba(245,197,24,.25)"><div class="val" style="color:var(--gold)">Lead</div><div class="lbl">Role</div></div>
+      </div>
+      <div class="case-bar-row">
+        <div class="bar-label"><span>Before</span><span style="color:#E24B4A">Pg 4-6</span></div>
+        <div class="bar-track"><div class="bar-fill red"></div></div>
+        <div class="bar-label"><span>After</span><span style="color:var(--green)">Pg 1 Top 3</span></div>
+        <div class="bar-track"><div class="bar-fill green"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAREER -->
+<section id="career" style="background:var(--bg2)">
+  <div class="section-eyebrow"><span>//</span> Experience</div>
+  <div class="section-title">WORK <em>HISTORY</em></div>
+  <div class="exp-timeline">
+    <div class="exp-card">
+      <div class="exp-top">
+        <div class="exp-role">SEO Executive — On-Page &amp; Off-Page</div>
+        <div class="exp-date">Apr 2025 – May 2026</div>
+      </div>
+      <div class="exp-company">⚡ Technological Incorporation · staybnb.org</div>
+      <ul class="exp-points">
+        <li>Managed full SEO operations for 4 Dutch/European Pharmaceutical stores (Snelmeds, Pillenshop, Apotheekzonderrecept, Hope Pharmacy)</li>
+        <li>Executed specialized Off-Page link-building strategies for staybnb.org and niche health blogs</li>
+        <li>Performed On-Page optimization: content updates, Meta Tag optimization, Schema implementation</li>
+        <li>Monitored site health using Google Search Console &amp; Google Analytics for error-free indexing</li>
+        <li>Conducted rigorous Keyword Research to dominate the "Medicine Store" niche in the Netherlands market</li>
+      </ul>
+    </div>
+    <div class="exp-card">
+      <div class="exp-top">
+        <div class="exp-role">Team Leader — SEO</div>
+        <div class="exp-date">Oct 2022 – Aug 2023</div>
+      </div>
+      <div class="exp-company">⚡ SEO Guru · seoisb.com</div>
+      <ul class="exp-points">
+        <li>Led and managed a team of SEO specialists with strong focus on off-page optimization</li>
+        <li>Managed link-building campaigns improving website authority across 10+ clients</li>
+        <li>Expert in outreach, backlink analysis and industry-leading SEO tools</li>
+        <li>Delivered measurable organic traffic growth across competitive niches in Pakistani market</li>
+        <li>Stayed consistently updated with Google algorithm updates and latest SEO best practices</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools">
+  <div class="section-eyebrow"><span>//</span> Arsenal</div>
+  <div class="section-title">TOOLS &amp; <em>PLATFORMS</em></div>
+  <div class="tools-grid">
+    <div class="tool-card"><div class="tool-icon">🔎</div><div class="tool-name">Google Search Console</div><div class="tool-type">Indexing & Audit</div></div>
+    <div class="tool-card"><div class="tool-icon">📈</div><div class="tool-name">Google Analytics 4</div><div class="tool-type">Traffic Analysis</div></div>
+    <div class="tool-card"><div class="tool-icon">🗺️</div><div class="tool-name">Google Business Profile</div><div class="tool-type">Local SEO</div></div>
+    <div class="tool-card"><div class="tool-icon">🔑</div><div class="tool-name">Keyword Planner</div><div class="tool-type">KW Research</div></div>
+    <div class="tool-card"><div class="tool-icon">🌐</div><div class="tool-name">WordPress</div><div class="tool-type">Web Dev</div></div>
+    <div class="tool-card"><div class="tool-icon">🔗</div><div class="tool-name">Backlink Tools</div><div class="tool-type">Off-Page</div></div>
+    <div class="tool-card"><div class="tool-icon">🧩</div><div class="tool-name">Schema Markup</div><div class="tool-type">Structured Data</div></div>
+    <div class="tool-card"><div class="tool-icon">✍️</div><div class="tool-name">SEO Content Writing</div><div class="tool-type">On-Page</div></div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-eyebrow"><span>//</span> Education</div>
+  <div class="section-title">ACADEMIC <em>BACKGROUND</em></div>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-degree">BSCS — Bachelor of Computer Science</div>
+      <div class="edu-inst">Punjab University, Lahore</div>
+      <div class="edu-year">Freeze (Currently Paused)</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree">F.Sc (Pre-Engineering)</div>
+      <div class="edu-inst">Govt Shalamar College, Lahore</div>
+      <div class="edu-year">2015 – 2017</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background:var(--bg2)">
+  <div class="section-eyebrow"><span>//</span> Let's Talk</div>
+  <div class="section-title">GET IN <em>TOUCH</em></div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-item-icon">📞</div>
+        <div>
+          <div class="contact-item-label">Phone</div>
+          <div class="contact-item-val">0302-0485788</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">✉️</div>
+        <div>
+          <div class="contact-item-label">Email</div>
+          <div class="contact-item-val">tariqaslam093@gmail.com</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📍</div>
+        <div>
+          <div class="contact-item-label">Location</div>
+          <div class="contact-item-val">Bilal Colony, Daroghawala, Lahore</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">🌐</div>
+        <div>
+          <div class="contact-item-label">Languages</div>
+          <div class="contact-item-val">English · Urdu</div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-title">Send a Message</div>
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="e.g. Ahmed Khan">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea rows="4" placeholder="Tell me about your project..."></textarea>
+      </div>
+      <button class="form-submit" onclick="alert('Message sent! Tariq will get back to you soon.')">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">MUHAMMAD TARIQ ASLAM</div>
+  <div class="footer-copy">© 2025 · SEO Executive · Lahore, Pakistan</div>
+  <div class="footer-lang">
+    <div class="lang-chip"><div class="lang-dot gold"></div>English</div>
+    <div class="lang-chip"><div class="lang-dot green"></div>Urdu</div>
+  </div>
+</footer>
+
+</body>
+</html>
